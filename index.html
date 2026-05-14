@@ -411,14 +411,22 @@ renderStats();
 </script>
 
 
+
+
+
 <script>
 (function(){
+  let qrPrepArmed = false;
+
+  function byText(selector, regex){
+    return Array.from(document.querySelectorAll(selector)).filter(el => regex.test((el.innerText || el.textContent || "").toLowerCase()));
+  }
+
   function showQrPrepLesson(){
     const lesson = document.getElementById("qrPrepLesson");
-    if(!lesson) return false;
+    if(!lesson) return;
     lesson.style.display = "block";
     document.body.style.overflow = "hidden";
-    return true;
   }
 
   function hideQrPrepLesson(){
@@ -428,25 +436,75 @@ renderStats();
     document.body.style.overflow = "";
   }
 
-  function findStartButtons(){
-    return Array.from(document.querySelectorAll("button, .btn, [role='button']")).filter(el=>{
-      const t = (el.innerText || el.textContent || "").toLowerCase();
-      return /iniciar|começar|comecar|entrar|jogar|desafio/.test(t) && el.id !== "startRealChallengeBtn";
+  function forceEnterChallenge(){
+    window.__qrPrepLessonSeen = true;
+    hideQrPrepLesson();
+
+    // Hide screens/cards that look like the initial cover.
+    const introHints = /iniciar|começar|comecar|comece|entrar no desafio|nome para certificado|qr ou cilada|be safe academy/i;
+    document.querySelectorAll("section, main, .screen, .view, .hero, .cover, .intro, .start, .welcome, .modal").forEach(el=>{
+      const txt = (el.innerText || el.textContent || "");
+      if(el.id === "qrPrepLesson") return;
+      if(introHints.test(txt) && !/cenário|cenario|investigar|scanner|pontuação|pontuacao|certificado/i.test(txt)){
+        el.style.display = "none";
+        el.classList.remove("active","show","visible");
+      }
     });
+
+    // Reveal likely game/challenge areas.
+    const gameHints = /cenário|cenario|scanner|investigar|qr code|pontuação|pontuacao|próximo|proximo|ambiente/i;
+    let revealed = false;
+    document.querySelectorAll("section, main, .screen, .view, .game, .challenge, .scenario, .stage, .panel").forEach(el=>{
+      const txt = (el.innerText || el.textContent || "");
+      if(el.id === "qrPrepLesson") return;
+      if(gameHints.test(txt) && !/antes de começar|como investigar um qr code sem abrir/i.test(txt)){
+        el.style.display = "";
+        el.hidden = false;
+        el.classList.add("active");
+        revealed = true;
+      }
+    });
+
+    // Prefer calling common app functions if they exist.
+    ["startGame","startChallenge","startApp","beginGame","beginChallenge","goToGame","renderScene","nextScene","showScene"].forEach(fn=>{
+      try{
+        if(typeof window[fn] === "function") window[fn]();
+      }catch(e){}
+    });
+
+    // Fallback: click a real start button once now that the guard is disabled.
+    setTimeout(()=>{
+      const startBtn = byText("button, .btn, [role='button']", /iniciar|começar|comecar|entrar|jogar|desafio/)[0];
+      if(startBtn && !qrPrepArmed){
+        qrPrepArmed = true;
+        startBtn.click();
+      }
+    }, 80);
+
+    // Last fallback: scroll to first visible gameplay-like panel.
+    setTimeout(()=>{
+      const target = Array.from(document.querySelectorAll("section, main, .panel, .scenario, .game, .challenge"))
+        .find(el => {
+          const s = getComputedStyle(el);
+          const txt = (el.innerText || el.textContent || "");
+          return s.display !== "none" && gameHints.test(txt);
+        });
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 180);
   }
 
   document.addEventListener("DOMContentLoaded", function(){
     const lessonButton = document.getElementById("startRealChallengeBtn");
     if(lessonButton){
-      lessonButton.addEventListener("click", function(){
-        hideQrPrepLesson();
-        window.__qrPrepLessonSeen = true;
-        const app = document.querySelector(".app");
-        if(app) app.classList.add("qr-prep-complete");
-      });
+      lessonButton.onclick = function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        forceEnterChallenge();
+      };
     }
 
-    findStartButtons().forEach(btn=>{
+    byText("button, .btn, [role='button']", /iniciar|começar|comecar|entrar|jogar|desafio/).forEach(btn=>{
+      if(btn.id === "startRealChallengeBtn") return;
       if(btn.dataset.qrPrepHooked === "1") return;
       btn.dataset.qrPrepHooked = "1";
       btn.addEventListener("click", function(ev){
