@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be Safe Academy | QR ou Cilada?</title>
+<style>
+:root{
+  --bg:#070912; --panel:#101625; --panel2:#151d31; --ink:#f6f7fb; --muted:#aab4c8;
+  --cyan:#54e8ff; --pink:#ff4fd8; --lime:#a6ff6b; --warn:#ffd166; --bad:#ff5d6c; --good:#59ffa8;
+  --line:rgba(255,255,255,.12); --glass:rgba(255,255,255,.08); --shadow:0 24px 80px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 20% 0%,#18234a 0,#070912 38%,#05060c 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(84,232,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(84,232,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 88%);pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(35px);opacity:.35;pointer-events:none}.orb.o1{width:280px;height:280px;background:var(--cyan);left:-90px;top:70px}.orb.o2{width:360px;height:360px;background:var(--pink);right:-140px;bottom:70px}.orb.o3{width:220px;height:220px;background:var(--lime);left:48%;top:42%;opacity:.12}
+.app{position:relative;z-index:1;min-height:100vh}.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(7,9,18,.75);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--pink));display:grid;place-items:center;box-shadow:0 0 35px rgba(84,232,255,.25);font-size:23px}.pill{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;align-items:center}.iconbtn{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:9px 11px}.screen{max-width:1180px;margin:0 auto;padding:26px 18px 70px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;min-height:calc(100vh - 78px)}.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(84,232,255,.3);background:rgba(84,232,255,.08);color:#bdf7ff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}.hero h1{font-size:clamp(43px,7vw,86px);line-height:.92;margin:18px 0 16px;letter-spacing:-3px}.grad{background:linear-gradient(90deg,var(--cyan),var(--pink),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:clamp(17px,2vw,21px);line-height:1.55;color:#dce4f5;max-width:680px}.name-card,.phone,.panel{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}.name-card{padding:20px;margin-top:22px;display:grid;gap:12px;max-width:560px}.name-card label{font-weight:900}.name-card input{width:100%;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:#080d19;color:var(--ink);outline:none;font-size:17px}.primary{border:0;background:linear-gradient(135deg,var(--cyan),#7a63ff,var(--pink));color:white;padding:15px 18px;border-radius:18px;font-weight:950;box-shadow:0 18px 40px rgba(84,232,255,.22);transition:.2s}.primary:hover{transform:translateY(-2px)}.secondary{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);padding:13px 15px;border-radius:16px;font-weight:800}.tiny{font-size:12px;color:var(--muted);line-height:1.4}.phone{width:min(390px,100%);margin:auto;padding:14px;border-radius:42px;background:#05070d}.phone-inner{border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#121a2e,#080b15);border:1px solid rgba(255,255,255,.12)}.phone-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}.cam{width:88px;height:24px;border-radius:999px;background:#020309;margin:auto}.phone-body{padding:18px}.scan-card{height:360px;border-radius:28px;background:radial-gradient(circle at 50% 30%,rgba(84,232,255,.18),transparent 38%),linear-gradient(135deg,#151e35,#0d1120);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}.fakeqr{width:184px;height:184px;background:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;box-shadow:0 0 40px rgba(84,232,255,.26);transform:rotate(-3deg)}.fakeqr i{display:block;background:#111;border-radius:2px}.fakeqr i:nth-child(2n){opacity:.18}.fakeqr i:nth-child(3n){opacity:.62}.fakeqr i:nth-child(7n){opacity:1}.laser{position:absolute;left:24px;right:24px;height:3px;background:linear-gradient(90deg,transparent,var(--lime),transparent);box-shadow:0 0 20px var(--lime);animation:scan 2.8s infinite}@keyframes scan{0%{top:70px}50%{top:280px}100%{top:70px}}.scan-note{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:18px;padding:13px;color:#dce4f5;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:rgba(255,255,255,.07);border:1px solid var(--line);padding:12px;border-radius:18px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted);font-weight:700}.game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:18px;align-items:start}.scene{min-height:640px;border-radius:30px;border:1px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));position:relative;overflow:hidden}.scene-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.22)}.scene-title h2{margin:0;font-size:24px}.scene-title p{margin:4px 0 0;color:var(--muted);font-size:14px}.environment{position:relative;height:560px;overflow:hidden;background:linear-gradient(180deg,#263752,#111827)}.floor{position:absolute;left:-10%;right:-10%;bottom:-20px;height:210px;background:linear-gradient(180deg,#2a1e36,#111);transform:skewY(-4deg)}.wallline{position:absolute;left:0;right:0;top:300px;height:2px;background:rgba(255,255,255,.12)}.object{position:absolute;display:grid;place-items:center;text-align:center;user-select:none}.obj-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:12px;box-shadow:0 12px 45px rgba(0,0,0,.25)}.qrspot{position:absolute;width:94px;height:94px;background:#fff;border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;box-shadow:0 0 24px rgba(0,0,0,.35);transition:.18s}.qrspot:hover{transform:scale(1.06);box-shadow:0 0 0 5px rgba(84,232,255,.16),0 0 24px rgba(84,232,255,.35)}.qrspot span{background:#101010;border-radius:2px}.qrspot span:nth-child(2n){opacity:.25}.qrspot span:nth-child(5n){opacity:.7}.qrspot span:nth-child(9n){opacity:1}.sticker{outline:4px solid rgba(255,79,216,.35);transform:rotate(-5deg)}.torn:after{content:"";position:absolute;right:-9px;top:18px;width:18px;height:44px;background:rgba(255,255,255,.8);clip-path:polygon(0 0,100% 20%,15% 45%,100% 80%,0 100%)}.pulse{animation:pulse 1.9s infinite}@keyframes pulse{50%{filter:drop-shadow(0 0 15px var(--cyan))}}.side{display:grid;gap:14px;position:sticky;top:82px}.scanner{padding:18px}.scanner h3,.panel h3{margin:0 0 10px}.scanner-window{border:1px solid rgba(84,232,255,.25);background:#06101c;border-radius:22px;padding:14px;min-height:210px}.urlbox{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#02060d;border:1px solid var(--line);border-radius:15px;padding:12px;color:#c8ffe1;font-size:13px;word-break:break-all}.signals{display:grid;gap:8px;margin-top:12px}.sig{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px}.sig.good{color:#caffdf}.sig.bad{color:#ffd2d6}.sig.warn{color:#ffe6a3}.choices{display:grid;gap:10px}.choice{width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.075);color:var(--ink);border-radius:18px;padding:14px 15px;font-weight:850;transition:.15s}.choice:hover{background:rgba(84,232,255,.12);border-color:rgba(84,232,255,.4)}.feedback{padding:15px;border-radius:20px;border:1px solid var(--line);line-height:1.45}.feedback.good{background:rgba(89,255,168,.1);border-color:rgba(89,255,168,.25)}.feedback.bad{background:rgba(255,93,108,.1);border-color:rgba(255,93,108,.25)}.feedback.warn{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.25)}.progress{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;border:1px solid var(--line)}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:.35s}.medals{display:flex;gap:8px;flex-wrap:wrap}.medal{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:800}.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:100;display:grid;place-items:center;padding:18px}.modal-card{width:min(820px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#151d31,#090d19);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:22px}.modal-card h2{margin-top:0;font-size:31px}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.term{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:13px}.term b{color:#dfffff}.term p{margin:6px 0 0;color:var(--muted);font-size:14px}.end{max-width:960px;margin:0 auto;text-align:center}.score-big{font-size:74px;font-weight:1000;letter-spacing:-3px;margin:8px 0}.certificate-wrap{overflow:auto;padding:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:26px;margin-top:18px}canvas{max-width:100%;height:auto;border-radius:18px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#fff;z-index:200;box-shadow:var(--shadow);font-weight:800}.shake{animation:shake .28s}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@media(max-width:960px){.hero,.game{grid-template-columns:1fr}.side{position:static}.hero{text-align:left}.phone{display:none}.stats{grid-template-columns:repeat(2,1fr)}.environment{height:560px}.glossary{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between;flex-wrap:wrap}.scene{min-height:auto}.scene-header{align-items:flex-start;flex-direction:column}.object{transform:scale(.9)}.qrspot{width:82px;height:82px}.score-big{font-size:55px}}
+@media(max-width:560px){.screen{padding:18px 12px 56px}.hero h1{font-size:48px}.name-card,.panel,.modal-card{border-radius:22px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat b{font-size:21px}.environment{height:520px}.side{gap:10px}.scanner{padding:14px}.choice{padding:13px}.object{font-size:13px}.obj-card{padding:9px}.modal-card h2{font-size:25px}.pill{font-size:12px}.brand{font-size:14px}}
+</style>
+
+<style>
+@media (max-width: 720px){
+  .tutorial-panel{padding:16px !important;border-radius:22px !important;margin:12px 10px 0 !important}
+  .tutorial-panel h2{font-size:28px !important;line-height:1.08 !important}
+  .tutorial-panel p{font-size:15px !important}
+  .tutorial-panel button{font-size:14px !important}
+}
+</style>
+
+
+<style>
+.qr-prep-lesson{
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  overflow:auto;
+  padding:28px;
+  background:
+    radial-gradient(circle at top left, rgba(84,232,255,.22), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255,125,227,.16), transparent 30%),
+    #070b16;
+}
+.qr-prep-card{
+  max-width:1100px;
+  margin:0 auto;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:32px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+  padding:clamp(20px,4vw,42px);
+  color:#fff;
+}
+.qr-prep-kicker{
+  color:#54e8ff;
+  font-weight:900;
+  letter-spacing:.2em;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.qr-prep-card h1{
+  margin:0 0 12px;
+  font-size:clamp(30px,5vw,58px);
+  line-height:1;
+}
+.qr-prep-lead{
+  color:#d9e4ff;
+  font-size:clamp(16px,2vw,20px);
+  line-height:1.65;
+  max-width:850px;
+}
+.qr-prep-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:24px 0;
+}
+.qr-prep-step{
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;
+  padding:18px;
+  background:rgba(255,255,255,.055);
+  min-height:150px;
+}
+.qr-prep-step strong{
+  display:block;
+  margin-bottom:10px;
+  font-size:17px;
+}
+.qr-prep-step span{
+  display:block;
+  color:#d9e4ff;
+  line-height:1.55;
+  font-size:15px;
+}
+.qr-phone-demo{
+  border-radius:28px;
+  padding:20px;
+  background:#0b1020;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+}
+.qr-phone-top{
+  color:#ffd166;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.qr-fake-url{
+  word-break:break-all;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color:#ff7de3;
+  background:#151d31;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;
+  padding:16px;
+}
+.qr-alert{
+  margin-top:14px;
+  padding:16px;
+  border-radius:18px;
+  background:rgba(255,93,108,.13);
+  border:1px solid rgba(255,93,108,.35);
+  color:#fff1f3;
+  line-height:1.55;
+}
+.qr-prep-btn{
+  width:100%;
+  margin-top:22px;
+  border:0;
+  border-radius:20px;
+  padding:18px 20px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#54e8ff,#ff7de3);
+  color:#07101f;
+  font-weight:950;
+  font-size:17px;
+  box-shadow:0 18px 45px rgba(84,232,255,.18);
+}
+@media(max-width:900px){
+  .qr-prep-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:560px){
+  .qr-prep-lesson{padding:14px;}
+  .qr-prep-grid{grid-template-columns:1fr;}
+  .qr-prep-step{min-height:auto;}
+  .qr-prep-card{border-radius:24px;}
+}
+</style>
+
+</head>
+<body data-security-layer="salt-xor">
+<div class="bg-grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="app">
+
+<section id="qrPrepLesson" class="qr-prep-lesson" style="display:none">
+  <div class="qr-prep-card">
+    <div class="qr-prep-kicker">ANTES DE COMEÇAR</div>
+    <h1>Como investigar um QR Code sem abrir o link</h1>
+    <p class="qr-prep-lead">
+      A regra é simples: escaneou, não clicou. Primeiro olhe a prévia que aparece na câmera do celular.
+      O golpe mora exatamente na pressa.
+    </p>
+
+    <div class="qr-prep-grid">
+      <div class="qr-prep-step">
+        <strong>1. Veja o endereço</strong>
+        <span>Antes de tocar, leia o domínio. Desconfie de nomes longos, estranhos, encurtadores e erros de escrita.</span>
+      </div>
+      <div class="qr-prep-step">
+        <strong>2. Confira o contexto</strong>
+        <span>QR colado por cima, torto, remendado ou com aparência diferente do material oficial merece suspeita.</span>
+      </div>
+      <div class="qr-prep-step">
+        <strong>3. Não instale nada</strong>
+        <span>QR de cardápio, estacionamento ou promoção não deveria pedir APK, perfil, extensão ou atualização fora da loja oficial.</span>
+      </div>
+      <div class="qr-prep-step">
+        <strong>4. Valide com alguém real</strong>
+        <span>Em pagamento, peça confirmação ao estabelecimento. Em PIX, confira nome, banco, valor e destinatário.</span>
+      </div>
+    </div>
+
+    <div class="qr-phone-demo">
+      <div class="qr-phone-top">Prévia da câmera</div>
+      <div class="qr-fake-url">http://cardapio-promocao-cliente-free.ru/menu.apk</div>
+      <div class="qr-alert">
+        ⚠️ Sinal de cilada: domínio estranho, sem HTTPS e tentando baixar APK. Feche e peça o cardápio oficial.
+      </div>
+    </div>
+
+    <button id="startRealChallengeBtn" class="qr-prep-btn" type="button">
+      Entendi. Agora posso investigar os QR Codes
+    </button>
+  </div>
+</section>
+
+  <div class="topbar">
+    <div class="brand"><div class="logo">▦</div><div>Be Safe Academy<br><span style="color:var(--muted);font-size:12px">QR ou Cilada?</span></div></div>
+    <div class="top-actions">
+      <div class="pill" id="studentPill">Aluno: não identificado</div>
+      <button class="iconbtn" id="helpBtn">Glossário</button>
+      <button class="iconbtn" id="muteBtn">Som: ON</button>
+    </div>
+  </div>
+
+  <main id="intro" class="screen hero">
+    <section>
+      <div class="kicker">Treinamento familiar • Golpes com QR Code • PIX • links falsos</div>
+      <h1>QR Code parece inocente… <span class="grad">até virar cilada.</span></h1>
+      <p>Você vai investigar QR Codes em lugares comuns: restaurante, estacionamento, evento, aeroporto e campanha de doação. Nada de pergunta óbvia. Você precisa olhar pistas, interpretar o scanner e decidir com calma — exatamente o que golpista odeia.</p>
+      <div class="name-card">
+        <label for="studentName">Nome para o certificado</label>
+        <input id="studentName" maxlength="60" placeholder="Digite seu nome completo" autocomplete="name" />
+        <button class="primary" id="startBtn">Iniciar investigação</button>
+        <div class="tiny">Para emitir o certificado PNG premium, é necessário concluir o desafio com pelo menos 70%. O progresso fica salvo neste navegador.</div>
+      </div>
+    </section>
+    <aside class="phone" aria-hidden="true">
+      <div class="phone-inner">
+        <div class="phone-head"><span>9:41</span><div class="cam"></div><span>5G</span></div>
+        <div class="phone-body">
+          <div class="scan-card">
+            <div class="fakeqr" id="fakeQrIntro"></div><div class="laser"></div>
+            <div class="scan-note"><b>Scanner Be Safe</b><br>Visualize o destino antes de abrir. QR Code não é magia… é link com fantasia.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <main id="game" class="screen hidden">
+    <div class="stats">
+      <div class="stat"><b id="scoreStat">0</b><span>pontos</span></div>
+      <div class="stat"><b id="safeStat">R$ 0</b><span>dinheiro protegido</span></div>
+      <div class="stat"><b id="riskStat">0</b><span>riscos evitados</span></div>
+      <div class="stat"><b id="levelStat">1/8</b><span>cenário</span></div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div><br>
+    <section class="game">
+      <div class="scene">
+        <div class="scene-header">
+          <div class="scene-title"><h2 id="sceneTitle"></h2><p id="sceneDesc"></p></div>
+          <div class="medals" id="medals"></div>
+        </div>
+        <div class="environment" id="environment"></div>
+      </div>
+      <aside class="side">
+        <div class="panel scanner">
+          <h3>Scanner de investigação</h3>
+          <div class="scanner-window" id="scannerWindow">
+            <p style="color:var(--muted);margin-top:0">Clique no QR Code suspeito do cenário para analisar. Nem todo QR é ruim… mas todo QR merece educação básica e uma olhada no destino.</p>
+          </div>
+        </div>
+        <div class="panel scanner">
+          <h3>Decisão</h3>
+          <div class="choices" id="choices"><button class="choice" disabled>Analise um QR Code primeiro</button></div>
+          <div id="feedback" class="feedback hidden"></div>
+          <div class="modal-actions"><button class="secondary hidden" id="nextBtn">Próximo cenário</button></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <main id="finish" class="screen hidden end">
+    <div class="kicker">Relatório final</div>
+    <h1 style="font-size:clamp(38px,6vw,72px);line-height:.95;margin:18px 0">Resultado da investigação</h1>
+    <div class="score-big grad" id="finalScore">0%</div>
+    <p id="finalText" style="color:#dce4f5;font-size:20px;line-height:1.5"></p>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="primary hidden" id="certBtn">Gerar certificado PNG</button>
+      <button class="secondary" id="retryBtn">Refazer desafio</button>
+    </div>
+    <div class="certificate-wrap hidden" id="certWrap"><canvas id="certCanvas" width="1600" height="1000"></canvas><br><br><button class="primary" id="downloadCert">Baixar certificado</button></div>
+  </main>
+</div>
+
+<div class="modal hidden" id="helpModal"><div class="modal-card"><h2>Glossário anti-cilada</h2><div class="glossary" id="glossary"></div><div class="modal-actions"><button class="primary" id="closeHelp">Fechar</button></div></div></div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const KEY='besafe_qr_cilada_v1';
+let state={name:'',scene:0,score:0,safe:0,risks:0,answers:[],muted:false,scanned:false};
+let audioCtx=null;
+function beep(type='ok'){
+ if(state.muted) return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); const now=audioCtx.currentTime; const map={ok:[720,.06],bad:[180,.12],click:[520,.035],scan:[900,.08],win:[660,.08]}; const [f,d]=map[type]||map.ok; o.frequency.setValueAtTime(f,now); if(type==='win') o.frequency.exponentialRampToValueAtTime(990,now+d); g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(.09,now+.01); g.gain.exponentialRampToValueAtTime(.0001,now+d); o.start(now); o.stop(now+d+.02);}catch(e){}
+}
+function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'),2300)}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function money(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+function fillQr(el){el.innerHTML=''; for(let i=0;i<49;i++){const x=document.createElement('i'); el.appendChild(x)}}
+fillQr($('#fakeQrIntro'));
+const glossary=[
+ ['QR Code','Código visual que normalmente abre um link, pagamento, app, Wi-Fi ou contato. O problema não é o quadradinho: é o destino.'],
+ ['Quishing','Phishing usando QR Code. O atacante troca o link digitável por um código que muita gente escaneia sem pensar.'],
+ ['PIX Copia e Cola','Texto que representa um pagamento PIX. Deve mostrar favorecido, banco e valor antes da confirmação.'],
+ ['APK','Arquivo de aplicativo Android instalado fora da loja oficial. Em golpe, pode virar malware com nome bonitinho.'],
+ ['Domínio parecido','Site que imita marca conhecida com letras trocadas, hífens, palavras extras ou final estranho.'],
+ ['Encurtador de link','Serviço que esconde o destino real. Pode ser legítimo, mas exige mais cuidado em ambiente público.'],
+ ['QR colado por cima','Ataque físico comum: o golpista cola um adesivo novo sobre o QR original de pagamento ou cardápio.'],
+ ['MFA','Camada extra de autenticação. Nenhum banco sério pede código por telefone para “cancelar fraude”.'],
+ ['Perfil Wi-Fi','Configuração instalada no celular. Pode redirecionar tráfego se vier de QR desconhecido.'],
+ ['Sinal de urgência','Pressão tipo “pague agora”, “sua conta será bloqueada” ou “última chance”. Golpe ama pressa.']
+];
+$('#glossary').innerHTML=glossary.map(([a,b])=>`<div class="term"><b>${a}</b><p>${b}</p></div>`).join('');
+const scenes=[
+ {title:'Restaurante da Dona Neusa', desc:'O cardápio virou QR Code. Modernidade ou golpe gourmet?', value:180, bg:['Mesa','Prato','Garçom sumido'], url:'https://cardapio-saborcaseiro.com.br/menu', signals:[['good','Domínio coerente com o restaurante'],['good','Não pede login, senha nem instalação'],['warn','Ainda vale confirmar se o adesivo é do estabelecimento']], q:'normal', correct:1, choices:['Escanear e instalar o app do cardápio sem olhar nada','Abrir após conferir o domínio e perguntar se aquele QR é da casa','Fazer PIX para “liberar mesa” porque restaurante moderno é assim mesmo'], expGood:'Boa. QR de cardápio pode ser legítimo, mas conferir domínio e contexto evita cardápio fake com phishing ou APK.', expBad:'Cuidado. Cardápio não precisa instalar APK, nem pedir senha, nem cobrar taxa para “liberar mesa”. Moderno sim, trouxa não.'},
+ {title:'Estacionamento do Shopping', desc:'O QR de pagamento está torto e com cola aparecendo. A decoração do crime veio em adesivo.', value:420, url:'https://pay-estacionamento-premium-secure.net/pix', signals:[['bad','QR colado por cima do original'],['bad','Domínio genérico e com palavras de confiança demais'],['warn','Pagamento via PIX sem exibir CNPJ claro']], q:'sticker torn', correct:2, choices:['Pagar logo porque a cancela está atrás buzinando','Digitar CPF, telefone e pagar para evitar fila','Não pagar pelo QR colado; usar totem oficial ou pedir ajuda no caixa'], expGood:'Perfeito. QR colado por cima é clássico. Em ambiente físico, valide no canal oficial antes de pagar.', expBad:'Essa era cilada com cola quente. QR torto em cobrança pública merece desconfiança, não PIX nervoso.'},
+ {title:'Festival “Brinde Grátis”', desc:'Um cartaz promete bebida grátis para quem escanear e informar dados. Até o golpe quer camarote.', value:300, url:'https://brinde-festival2026.xyz/login-premio', signals:[['bad','Domínio .xyz sem relação clara com o evento'],['bad','Pede CPF, cartão e senha para brinde'],['bad','Usa urgência: “últimos 5 minutos”']], q:'pulse', correct:1, choices:['Preencher tudo porque caipirinha grátis é direito constitucional','Não informar dados; verificar no site oficial ou com a organização','Mandar o link para a família tentar também'], expGood:'Excelente. Promoção real não precisa de senha bancária nem cartão para entregar brinde simples.', expBad:'Golpista sabe que “grátis” desliga o antivírus emocional. Brinde que pede senha é sequestro de dados com gelo e limão.'},
+ {title:'Aeroporto e Wi-Fi grátis', desc:'QR no pilar promete Wi-Fi turbo. O voo atrasa, a paciência acaba e o atacante sorri.', value:650, url:'wifi://install-profile?name=Aeroporto_Free_5G&proxy=on', signals:[['bad','Tenta instalar perfil/configuração no aparelho'],['warn','Rede aberta em local público'],['bad','Não é portal oficial do aeroporto']], q:'normal', correct:0, choices:['Recusar instalação de perfil e usar rede oficial confirmada no balcão','Instalar porque “perfil” parece coisa profissional','Escanear e fazer login no banco usando a rede'], expGood:'Ótimo. QR de Wi-Fi pode configurar rede, proxy ou perfil. Em local público, confirme SSID oficial e evite operações sensíveis.', expBad:'Wi-Fi grátis pode sair caro. Perfil desconhecido no celular é tipo entregar a chave da casa para alguém chamado “Admin”.'},
+ {title:'Campanha de doação', desc:'Na igreja/comunidade há um QR de doação. A causa é bonita, mas o favorecido parece estranho.', value:520, url:'pix://chave=ajuda.social.urgente@gmail.com&nome=Marcos V.&valor=200', signals:[['warn','Chave PIX pessoal para campanha coletiva'],['bad','Nome do favorecido não bate com a instituição'],['warn','Valor já preenchido sem explicação']], q:'sticker', correct:2, choices:['Pagar porque doação não se questiona','Aumentar o valor para ajudar mais rápido','Confirmar CNPJ/nome da instituição e doar apenas por canal oficial'], expGood:'Muito bom. Doação segura também precisa validação: favorecido, CNPJ, canal oficial e recibo.', expBad:'Boa intenção não é controle antifraude. Golpista também usa emoção, urgência e causa social para arrancar PIX.'},
+ {title:'Farmácia 24h', desc:'QR no balcão promete desconto para aposentados. Pede foto do documento e chave PIX.', value:260, url:'https://beneficio-senior-farmacia.com/validar-cpf', signals:[['bad','Pede documento para desconto simples'],['bad','Domínio não corresponde à farmácia'],['warn','Promessa segmentada para idosos']], q:'pulse', correct:1, choices:['Enviar documento porque desconto é desconto','Perguntar no caixa e usar cadastro oficial da farmácia','Mandar também a senha do gov.br para acelerar'], expGood:'Correto. Desconto legítimo deve ser confirmado no atendimento oficial e nunca exigir senha ou documento via link aleatório.', expBad:'Esse golpe veio de jaleco. Desconto que pede documento, senha ou PIX precisa de freio de mão emocional.'},
+ {title:'Feira de adoção de pets', desc:'QR para taxa simbólica de reserva do filhote. O coração derrete. O golpe também.', value:340, url:'https://adote-agora-pix-reserva.com/filhote-lindo', signals:[['warn','Cobrança antes de confirmar organização'],['bad','Domínio apelativo e não institucional'],['warn','Pressão emocional: “só resta um filhote”']], q:'normal', correct:0, choices:['Verificar ONG, redes oficiais e contrato antes de qualquer PIX','Pagar a reserva imediatamente porque o filhote piscou para mim','Passar dados completos para “pré-aprovação”'], expGood:'Perfeito. Golpe com pet usa afeto e pressa. Valide ONG, CNPJ, local físico e histórico.', expBad:'O filhote é fofo, mas o domínio é feio. Emoção não pode substituir validação.'},
+ {title:'Boleto/PIX da conta de luz', desc:'QR em carta deixada na portaria: “evite corte hoje”. A conta nunca ouviu falar de calma.', value:780, url:'https://2via-energia-regularizacao-urgente.com/pix', signals:[['bad','Urgência extrema e ameaça de corte'],['bad','Domínio não oficial da concessionária'],['bad','Pagamento PIX para favorecido divergente']], q:'torn pulse', correct:2, choices:['Pagar no QR porque luz é assunto sério','Ligar para o número que está na carta suspeita','Abrir app/site oficial da concessionária e conferir débitos por lá'], expGood:'Excelente. Débito real aparece no canal oficial. Carta com QR urgente pode ser engenharia social de portaria.', expBad:'Ameaça de corte é gatilho de pânico. Respira, abre o canal oficial e não entrega dinheiro para domínio fantasiado.'}
+];
+function renderStats(){ $('#scoreStat').textContent=state.score; $('#safeStat').textContent=money(state.safe); $('#riskStat').textContent=state.risks; $('#levelStat').textContent=(Math.min(state.scene+1,scenes.length))+'/'+scenes.length; $('#bar').style.width=((state.scene)/scenes.length*100)+'%'; $('#studentPill').textContent='Aluno: '+(state.name||'não identificado');}
+function makeMiniQR(cls=''){let html=`<button aria-label="QR Code investigável" class="qrspot ${cls}" id="qrTarget">`; for(let i=0;i<36;i++) html+='<span></span>'; return html+'</button>'}
+function renderEnvironment(sc){const env=$('#environment'); env.innerHTML=`<div class="wallline"></div><div class="floor"></div>`;
+ const objs=[['☕',12,54,'Café'],['🪧',70,18,'Cartaz'],['🧾',62,66,'Recibo'],['🪑',22,72,'Mesa'],['🛡️',6,18,'Dica: olhe o destino']];
+ const alt=sc.title.includes('Aeroporto')?['✈️',12,54,'Portão']:sc.title.includes('Farmácia')?['💊',12,54,'Balcão']:sc.title.includes('Festival')?['🎪',12,54,'Palco']:sc.title.includes('Estacionamento')?['🚗',12,54,'Cancela']:sc.title.includes('Pets')?['🐶',12,54,'Adoção']:sc.title.includes('luz')?['💡',12,54,'Portaria']:null; if(alt) objs[0]=alt;
+ objs.forEach(([ico,l,t,txt])=>{const d=document.createElement('div');d.className='object';d.style.left=l+'%';d.style.top=t+'%';d.innerHTML=`<div class="obj-card"><div style="font-size:42px">${ico}</div><b>${txt}</b></div>`;env.appendChild(d)});
+ const wrap=document.createElement('div');wrap.className='object';wrap.style.left='48%';wrap.style.top='38%';wrap.innerHTML=makeMiniQR(sc.q); env.appendChild(wrap); $('#qrTarget').onclick=()=>scan(sc);
+}
+function renderScene(){state.scanned=false; renderStats(); const sc=scenes[state.scene]; $('#sceneTitle').textContent=sc.title; $('#sceneDesc').textContent=sc.desc; $('#medals').innerHTML=state.answers.map((a,i)=>`<span class="medal">${a.ok?'✓':'×'} ${i+1}</span>`).join(''); renderEnvironment(sc); $('#scannerWindow').innerHTML='<p style="color:var(--muted);margin-top:0">Clique no QR Code suspeito do cenário para analisar. Observe sinais físicos, domínio, pedido de dados e coerência do favorecido.</p>'; $('#choices').innerHTML='<button class="choice" disabled>Analise um QR Code primeiro</button>'; $('#feedback').className='feedback hidden'; $('#feedback').textContent=''; $('#nextBtn').classList.add('hidden');}
+function scan(sc){state.scanned=true; beep('scan'); $('#scannerWindow').innerHTML=`<div class="urlbox">${sc.url}</div><div class="signals">${sc.signals.map(([t,msg])=>`<div class="sig ${t}">${t==='good'?'✅':t==='bad'?'🚩':'⚠️'} <span>${msg}</span></div>`).join('')}</div>`; $('#choices').innerHTML=sc.choices.map((c,i)=>`<button class="choice" data-i="${i}">${c}</button>`).join(''); $$('.choice').forEach(b=>b.onclick=()=>answer(Number(b.dataset.i)));}
+function answer(i){const sc=scenes[state.scene]; const ok=i===sc.correct; if(ok){state.score+=100;state.safe+=sc.value;state.risks++;beep('ok')}else{state.score+=25;beep('bad')} state.answers.push({scene:sc.title,ok,choice:i}); save(); const fb=$('#feedback'); fb.className='feedback '+(ok?'good':'bad'); fb.innerHTML=`<b>${ok?'Boa investigação.':'Ops… quase caiu.'}</b><br>${ok?sc.expGood:sc.expBad}`; $('#choices').innerHTML=sc.choices.map((c,idx)=>`<button class="choice" disabled style="opacity:${idx===i||idx===sc.correct?'1':'.45'}">${idx===sc.correct?'✓ ':idx===i&&!ok?'× ':''}${c}</button>`).join(''); $('#nextBtn').classList.remove('hidden'); renderStats();}
+function next(){state.scene++; if(state.scene>=scenes.length){finish()}else{renderScene()} save()}
+function finish(){beep('win'); $('#game').classList.add('hidden'); $('#finish').classList.remove('hidden'); $('#bar').style.width='100%'; const pct=Math.round((state.answers.filter(a=>a.ok).length/scenes.length)*100); $('#finalScore').textContent=pct+'%'; const passed=pct>=70; $('#finalText').innerHTML=passed?`Parabéns, <b>${escapeHtml(state.name)}</b>. Você protegeu ${money(state.safe)} em cenários simulados e demonstrou atenção contra QR Code adulterado, PIX falso, phishing e instalação maliciosa.`:`Você fez ${pct}%. Ainda não libera certificado, mas isso é bom: melhor treinar aqui do que aprender no extrato bancário.`; $('#certBtn').classList.toggle('hidden',!passed); save()}
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function reset(){localStorage.removeItem(KEY); state={name:'',scene:0,score:0,safe:0,risks:0,answers:[],muted:state.muted,scanned:false}; $('#finish').classList.add('hidden'); $('#intro').classList.remove('hidden'); $('#studentName').value=''; $('#certWrap').classList.add('hidden'); renderStats()}
+function start(){const name=$('#studentName').value.trim(); if(name.length<3){toast('Digite o nome para o certificado.'); $('#studentName').classList.add('shake'); setTimeout(()=>$('#studentName').classList.remove('shake'),350); return} state.name=name; state.scene=0; state.score=0; state.safe=0; state.risks=0; state.answers=[]; save(); $('#intro').classList.add('hidden'); $('#finish').classList.add('hidden'); $('#game').classList.remove('hidden'); renderScene(); beep('click')}
+function cert(){const canvas=$('#certCanvas'),ctx=canvas.getContext('2d'); const W=canvas.width,H=canvas.height; const pct=Math.round((state.answers.filter(a=>a.ok).length/scenes.length)*100); const hash=('QR-'+btoa(unescape(encodeURIComponent(state.name+Date.now()+pct))).replace(/[^A-Z0-9]/gi,'').slice(0,12).toUpperCase());
+ const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#08111f'); g.addColorStop(.45,'#111a34'); g.addColorStop(1,'#2a0e2a'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(84,232,255,.75)'; ctx.lineWidth=8; roundRect(ctx,48,48,W-96,H-96,34,true,false); ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=2; roundRect(ctx,82,82,W-164,H-164,28,true,false);
+ for(let i=0;i<70;i++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.12})`; ctx.fillRect(Math.random()*W,Math.random()*H,2,2)}
+ ctx.fillStyle='#54e8ff'; ctx.font='bold 34px Arial'; ctx.fillText('BE SAFE ACADEMY',120,150); ctx.fillStyle='#ff4fd8'; ctx.font='bold 28px Arial'; ctx.fillText('QR OU CILADA?',120,190);
+ ctx.fillStyle='#f6f7fb'; ctx.font='bold 74px Georgia'; ctx.fillText('Certificado de Conclusão',120,310); ctx.fillStyle='#aab4c8'; ctx.font='28px Arial'; ctx.fillText('Certificamos que',120,380);
+ ctx.fillStyle='#ffffff'; ctx.font='bold 58px Arial'; wrapText(ctx,state.name,120,455,980,64);
+ ctx.fillStyle='#dce4f5'; ctx.font='30px Arial'; wrapText(ctx,'concluiu o treinamento de conscientização em QR Codes, PIX, quishing, validação de links, identificação de adulteração física e prevenção de engenharia social.',120,570,1070,42);
+ ctx.fillStyle='#a6ff6b'; ctx.font='bold 42px Arial'; ctx.fillText(`Aproveitamento: ${pct}%`,120,745); ctx.fillStyle='#ffd166'; ctx.font='bold 28px Arial'; ctx.fillText(`Dinheiro protegido em simulação: ${money(state.safe)}`,120,795);
+ ctx.fillStyle='rgba(255,255,255,.09)'; roundRect(ctx,1120,155,300,300,28,false,true); drawQrIcon(ctx,1175,210,190); ctx.fillStyle='#dce4f5'; ctx.font='22px Arial'; ctx.fillText('Competências:',1120,520); ctx.font='20px Arial'; ['Validação de destino','Reconhecimento de QR adulterado','Prevenção a PIX falso','Segurança mobile','Decisão sem pressão'].forEach((x,i)=>ctx.fillText('• '+x,1120,560+i*34));
+ ctx.fillStyle='#f6f7fb'; ctx.font='34px cursive'; ctx.fillText('Mariana BS',1150,820); ctx.fillStyle='#aab4c8'; ctx.font='20px Arial'; ctx.fillText('Instrutora',1190,850); ctx.fillText(new Date().toLocaleDateString('pt-BR')+' • '+hash,120,890);
+ $('#certWrap').classList.remove('hidden'); toast('Certificado gerado com sucesso.');}
+function roundRect(ctx,x,y,w,h,r,stroke,fill){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r); if(fill)ctx.fill(); if(stroke)ctx.stroke()}
+function wrapText(ctx,text,x,y,max,line){const words=String(text).split(' ');let l='';for(const w of words){const t=l+w+' '; if(ctx.measureText(t).width>max&&l){ctx.fillText(l,x,y);l=w+' ';y+=line}else l=t}ctx.fillText(l,x,y)}
+function drawQrIcon(ctx,x,y,s){ctx.fillStyle='#fff';roundRect(ctx,x,y,s,s,16,false,true);ctx.fillStyle='#101010';const cell=s/9;for(let r=1;r<8;r++)for(let c=1;c<8;c++)if((r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3)||((r*c+c)%3===0)){ctx.fillRect(x+c*cell,y+r*cell,cell*.72,cell*.72)}}
+$('#startBtn').onclick=start; $('#nextBtn').onclick=next; $('#retryBtn').onclick=reset; $('#certBtn').onclick=cert; $('#helpBtn').onclick=()=>$('#helpModal').classList.remove('hidden'); $('#closeHelp').onclick=()=>$('#helpModal').classList.add('hidden'); $('#muteBtn').onclick=()=>{state.muted=!state.muted; $('#muteBtn').textContent='Som: '+(state.muted?'OFF':'ON'); save()}; $('#downloadCert').onclick=()=>{const a=document.createElement('a');a.download='certificado-qr-ou-cilada-be-safe.png';a.href=$('#certCanvas').toDataURL('image/png');a.click()};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null'); if(old&&old.name){state={...state,...old}; $('#studentName').value=state.name; $('#studentPill').textContent='Aluno: '+state.name; $('#muteBtn').textContent='Som: '+(state.muted?'OFF':'ON');}}catch(e){}
+renderStats();
+})();
+</script>
+
+<script>
+(function(){
+  const QRX_SALT = "BSAF3_QR_2026_MARIANA_BS";
+  function xorDecode(b64){
+    try{
+      const bin = atob(b64);
+      let out = "";
+      for(let i=0;i<bin.length;i++){
+        out += String.fromCharCode(bin.charCodeAt(i) ^ QRX_SALT.charCodeAt(i % QRX_SALT.length));
+      }
+      return decodeURIComponent(escape(out));
+    }catch(e){ return ""; }
+  }
+  window.__qrDecode = xorDecode;
+})();
+</script>
+
+
+<script>
+(function(){
+  function hydrateXorText(){
+    if(!window.__qrDecode) return;
+    document.querySelectorAll("[data-xor-text]").forEach(el=>{
+      const decoded = window.__qrDecode(el.getAttribute("data-xor-text") || "");
+      el.innerHTML = decoded
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/\n/g,"<br>");
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", hydrateXorText);
+  } else {
+    hydrateXorText();
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  const encodedMap = "OXEiJ1U6c2h/EFlcQDo+NTsuIDxjc2JxJyA1J1A2Pjw+X1VcQjBve3JrKCA3OjEnKzQgNBFzcXA+V0JdRjA/NT1re25jMSM8HTIjNFotc35/EFVEUzE5LnBzYWwoMTQ2MScoIVItc35/EEBbTn13YXA/ICIoOyMhHTckNUc2PzMrU0JbWX1hYXA+KCgofXhzYD0gKWw8Pjw6UURTRH1hYXA5MyssNi1xeHNjJF8wICc6U0IQGn9vIjM7NS87fXhzYDAuKFU2Iz8+QG9RWTISJCE9ICwkMycwKz4kKEcwcy8=";
+  window.__qrSecureAnswers = function(){
+    try{ return JSON.parse(window.__qrDecode(encodedMap)); }
+    catch(e){ return {}; }
+  };
+  window.__qrCheckSecure = function(sceneId, choiceId){
+    const map = window.__qrSecureAnswers ? window.__qrSecureAnswers() : {};
+    return !!(sceneId && choiceId && map[String(sceneId)] === String(choiceId));
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+  function showQrPrepLesson(){
+    const lesson = document.getElementById("qrPrepLesson");
+    if(!lesson) return false;
+    lesson.style.display = "block";
+    document.body.style.overflow = "hidden";
+    return true;
+  }
+
+  function hideQrPrepLesson(){
+    const lesson = document.getElementById("qrPrepLesson");
+    if(!lesson) return;
+    lesson.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  function findStartButtons(){
+    return Array.from(document.querySelectorAll("button, .btn, [role='button']")).filter(el=>{
+      const t = (el.innerText || el.textContent || "").toLowerCase();
+      return /iniciar|começar|comecar|entrar|jogar|desafio/.test(t) && el.id !== "startRealChallengeBtn";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    const lessonButton = document.getElementById("startRealChallengeBtn");
+    if(lessonButton){
+      lessonButton.addEventListener("click", function(){
+        hideQrPrepLesson();
+        window.__qrPrepLessonSeen = true;
+        const app = document.querySelector(".app");
+        if(app) app.classList.add("qr-prep-complete");
+      });
+    }
+
+    findStartButtons().forEach(btn=>{
+      if(btn.dataset.qrPrepHooked === "1") return;
+      btn.dataset.qrPrepHooked = "1";
+      btn.addEventListener("click", function(ev){
+        if(window.__qrPrepLessonSeen) return;
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        showQrPrepLesson();
+      }, true);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
